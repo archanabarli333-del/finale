@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BMW Sports Car Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f0f0;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #000;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    #car-selector {
+      margin-bottom: 20px;
+    }
+
+    #car-selector select {
+      margin-right: 15px;
+      padding: 5px 10px;
+      font-size: 16px;
+    }
+
+    #car-display {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    #viewer {
+      width: 400px;
+      height: 300px;
+      background-color: #ddd;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid #ccc;
+    }
+
+    #details {
+      max-width: 400px;
+    }
+
+    #details h2 {
+      margin-top: 0;
+    }
+
+    #car-specs {
+      padding-left: 20px;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BMW Sports Car Dashboard</h1>
+  </header>
+
+  <main>
+    <section id="car-selector">
+      <label for="model">Model:</label>
+      <select id="model">
+        <option value="m4">BMW M4</option>
+        <option value="i8">BMW i8</option>
+      </select>
+
+      <label for="color">Color:</label>
+      <select id="color">
+        <option value="red">Red</option>
+        <option value="blue">Blue</option>
+      </select>
+    </section>
+
+    <section id="car-display">
+      <div id="viewer"></div>
+      <div id="details">
+        <h2 id="car-name">BMW M4</h2>
+        <p id="car-description">A high-performance sports coupe with stunning design and power.</p>
+        <ul id="car-specs">
+          <li>Engine: 3.0L Twin-Turbo I6</li>
+          <li>Horsepower: 503 HP</li>
+          <li>0-60 mph: 3.8 sec</li>
+          <li>Top Speed: 180 mph</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 BMW Dashboard - Demo
+  </footer>
+
+  <script>
+    const modelSelect = document.getElementById('model');
+    const colorSelect = document.getElementById('color');
+    const viewer = document.getElementById('viewer');
+    const carName = document.getElementById('car-name');
+    const carDescription = document.getElementById('car-description');
+    const carSpecs = document.getElementById('car-specs');
+
+    let currentImage = 1;
+    const totalImages = 36;
+    let intervalId;
+
+    const carData = {
+      m4: {
+        name: "BMW M4",
+        description: "A high-performance sports coupe with stunning design and power.",
+        specs: [
+          "Engine: 3.0L Twin-Turbo I6",
+          "Horsepower: 503 HP",
+          "0-60 mph: 3.8 sec",
+          "Top Speed: 180 mph"
+        ]
+      },
+      i8: {
+        name: "BMW i8",
+        description: "A plug-in hybrid sports car with futuristic design.",
+        specs: [
+          "Engine: 1.5L Turbo I3 + Electric Motor",
+          "Horsepower: 369 HP",
+          "0-60 mph: 4.2 sec",
+          "Top Speed: 155 mph"
+        ]
+      }
+    };
+
+    function updateCarInfo(model) {
+      const data = carData[model];
+      carName.textContent = data.name;
+      carDescription.textContent = data.description;
+      carSpecs.innerHTML = data.specs.map(spec => `<li>${spec}</li>`).join('');
+    }
+
+    function startRotation() {
+      clearInterval(intervalId);
+      currentImage = 1;
+      const model = modelSelect.value;
+      const color = colorSelect.value;
+
+      intervalId = setInterval(() => {
+        const imgPath = `assets/${model}/${color}/${currentImage}.jpg`;
+        viewer.style.backgroundImage = `url('${imgPath}')`;
+        currentImage = (currentImage % totalImages) + 1;
+      }, 100);
+    }
+
+    modelSelect.addEventListener('change', () => {
+      updateCarInfo(modelSelect.value);
+      startRotation();
+    });
+
+    colorSelect.addEventListener('change', startRotation);
+
+    // Initialize
+    updateCarInfo(modelSelect.value);
+    startRotation();
+  </script>
+</body>
+</html>
